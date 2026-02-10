@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Universe 🌸</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@1,600&display=swap');
+
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #2ec4b6;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0; padding: 0; min-height: 100vh;
+            background: #000;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            overflow-x: hidden;
+        }
+
+        #stars-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #2d0b16 0%, #000 100%);
+            z-index: 0;
+        }
+
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: twinkle var(--duration) infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+
+        .container { width: 92%; max-width: 420px; z-index: 10; perspective: 1500px; padding: 20px 0; }
+
+        .card {
+            background: var(--glass); backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px); border: 1.5px solid var(--glass-border);
+            border-radius: 40px; padding: 30px 25px; text-align: center;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.3); transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1); color: white;
+            display: none; opacity: 0; transform: translateY(30px);
+            width: 100%;
+        }
+
+        #page1 { display: block; opacity: 1; transform: translateY(0); }
+
+        .title-fancy {
+            font-family: 'Dancing Script', cursive; font-size: clamp(2rem, 8vw, 2.5rem);
+            background: linear-gradient(to right, #ff4d6d, #ff8fa3);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .envelope-wrapper { position: relative; width: 180px; height: 130px; margin: 0 auto 30px; cursor: pointer; }
+        .envelope-base { position: absolute; bottom: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.1); border-radius: 15px; z-index: 3; border: 1px solid var(--glass-border); }
+        .flap-modern { position: absolute; top: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.15); clip-path: polygon(0 0, 100% 0, 50% 50%); z-index: 5; transition: 0.8s; transform-origin: top; }
+        .wax-seal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -10%); width: 45px; height: 45px; background: #e63946; border-radius: 50%; z-index: 6; display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+        .open .flap-modern { transform: rotateX(180deg); opacity: 0; }
+        .open .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+
+        .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0; }
+        .gallery-item { border-radius: 20px; overflow: hidden; aspect-ratio: 3 / 4; border: 1.5px solid var(--glass-border); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        .bucket-list { text-align: left; margin: 20px 0; }
+        .bucket-item { 
+            position: relative; background: rgba(255,255,255,0.03); 
+            padding: 12px 15px; border-radius: 15px; margin-bottom: 10px; 
+            display: flex; align-items: center; border: 1px solid var(--glass-border);
+            font-size: 0.85rem;
+        }
+        .checkmark-fixed {
+            height: 20px; width: 20px; background: var(--secondary); border-radius: 6px; 
+            margin-right: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+
+        .btn-modern {
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            color: white; padding: 15px; border: none; border-radius: 50px;
+            font-weight: 700; cursor: pointer; width: 100%; transition: 0.3s; margin-top: 10px;
+        }
+
+        .message-box { background: rgba(0,0,0,0.3); padding: 18px; border-radius: 20px; font-size: 0.85rem; line-height: 1.6; text-align: left; border-left: 3px solid var(--primary); margin-bottom: 15px; }
+
+        .music-control { position: fixed; top: 20px; right: 20px; background: rgba(255,255,255,0.1); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 100; color: white; border: 1px solid var(--glass-border); }
+
+        .float-heart { position: absolute; pointer-events: none; animation: floatUp var(--d) linear infinite; opacity: 0; }
+        @keyframes floatUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 50% { opacity: 0.7; } 100% { transform: translateY(-10vh) scale(1.2); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="stars-container"></div>
+    
+    <audio id="myAudio" loop>
+        <source src="Sempurna.mp3.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="music-control" onclick="toggleMusic()"><i id="musicIcon" class="fas fa-play"></i></div>
+    
+    <div class="container">
+        <div class="card" id="page1">
+            <div class="envelope-wrapper" id="envelope" onclick="openLetter()">
+                <div class="flap-modern"></div>
+                <div class="wax-seal"><i class="fas fa-heart" style="color:white"></i></div>
+                <div class="envelope-base"></div>
+            </div>
+            <h1 class="title-fancy">For My Universe</h1>
+            <p style="opacity: 0.8; font-size: 0.85rem;">Aku punya sesuatu buat kamu...<br>Tolong dibuka ya? 🥺</p>
+            <button class="btn-modern" onclick="openLetter()">Buka Suratnya ✨</button>
+        </div>
+
+        <div class="card" id="page2">
+            <div class="title-fancy">I'm Sorry...</div>
+            <div class="gallery">
+                <div class="gallery-item"><img src="fotonafis.jpeg" alt="F1"></div>
+                <div class="gallery-item"><img src="fotonafis2.jpeg" alt="F2"></div>
+            </div>
+            <div class="message-box"><span id="typewriter"></span></div>
+            <button class="btn-modern" onclick="nextPage(2, 3)">My Commitments →</button>
+        </div>
+
+        <div class="card" id="page3">
+            <div class="title-fancy">New Chapter 🌸</div>
+            <p style="opacity: 0.7; font-size: 0.8rem; margin-bottom: 15px;">Mulai sekarang, aku janji:</p>
+            
+            <div class="bucket-list">
+                <div class="bucket-item">
+                    <div class="checkmark-fixed"><i class="fas fa-check" style="color:white; font-size:10px;"></i></div>
+                    <span>Nggak bakal bobo siang tanpa izin kamu lagi</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="checkmark-fixed"><i class="fas fa-check" style="color:white; font-size:10px;"></i></div>
+                    <span>Jadi pendengar yang lebih baik</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="checkmark-fixed"><i class="fas fa-check" style="color:white; font-size:10px;"></i></div>
+                    <span>Ngertiin kondisi kamu kalau lagi cape</span>
+                </div>
+                <div class="bucket-item">
+                    <div class="checkmark-fixed"><i class="fas fa-check" style="color:white; font-size:10px;"></i></div>
+                    <span>Selalu ada waktu buat kamu</span>
+                </div>
+            </div>
+
+            <div class="message-box" style="text-align: center; border: none; background: rgba(255, 77, 109, 0.1);">
+                <p style="margin:0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.85rem;">
+                    "Aku nggak sempurna, tapi aku mau terus belajar buat jadi apa yang kamu butuhin. Makasih ya udah nggak nyerah sama aku."
+                </p>
+            </div>
+            
+            <p style="font-family: 'Dancing Script', cursive; font-size: 1.5rem; color: #ff8fa3; margin-top: 10px;">I Love You, Always. ❤️</p>
+            
+            <button class="btn-modern" style="background: linear-gradient(135deg, #2ec4b6, #20a396);" onclick="restartWithLove()">
+                Let's Start Over? ✨
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // JANGAN LUPA GANTI NOMOR WA LU DISINI
+        const nomorWA = "628XXXXXXXXXX"; 
+
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 'px';
+            star.style.width = size; star.style.height = size;
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+            starsContainer.appendChild(star);
+        }
+
+        function openLetter() {
+            document.getElementById('envelope').classList.add('open');
+            document.getElementById('myAudio').play().catch(() => {});
+            document.getElementById('musicIcon').className = "fas fa-pause";
+            setTimeout(() => nextPage(1, 2), 1000);
+        }
+
+        function nextPage(current, next) {
+            const curPage = document.getElementById('page' + current);
+            const nxtPage = document.getElementById('page' + next);
+            curPage.style.opacity = '0';
+            curPage.style.transform = 'translateY(-20px)';
+            setTimeout(() => {
+                curPage.style.display = 'none';
+                nxtPage.style.display = 'block';
+                setTimeout(() => {
+                    nxtPage.style.opacity = '1';
+                    nxtPage.style.transform = 'translateY(0)';
+                    if(next === 2) mulaiKetik();
+                }, 50);
+            }, 600);
+        }
+
+        const teksPesan = "allooo sayanggg, akuuuu buattt iniiii khususss buat minta maafff sama kamu. akuuu sadarrr akhirr akhirr inii seringg buattt kamuuu banyak kecewa sama akuuu, tapi aku bener-bener nyeselll bangetttt. banyakk banyakk makasih yupp udah sabar sama aku yang masih banyak kurangnyaaa iniii. Please forgive me? ❤️";
+        
+        function mulaiKetik() {
+            let i = 0;
+            const target = document.getElementById("typewriter");
+            target.innerHTML = "";
+            function typing() {
+                if (i < teksPesan.length) {
+                    target.innerHTML += teksPesan.charAt(i);
+                    i++;
+                    setTimeout(typing, 45);
+                }
+            }
+            typing();
+        }
+
+        function restartWithLove() {
+            alert("Makasih ya sayang udah baca semuanya. Semangatt yupp sayanggg ILOVEYOUUUU!!!. ❤️");
+            const pesanWA = "Aku udah baca semuanya sayang... Makasih ya udah mau minta maaf. I love you too! ❤️";
+            window.location.href = `https://wa.me/${6285781618120}?text=${encodeURIComponent(pesanWA)}`;
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('myAudio');
+            const icon = document.getElementById('musicIcon');
+            if (audio.paused) { audio.play(); icon.className = "fas fa-pause"; }
+            else { audio.pause(); icon.className = "fas fa-play"; }
+        }
+
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'float-heart';
+            heart.innerHTML = ['❤️', '✨', '🌸', '🥺'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.setProperty('--d', Math.random() * 5 + 5 + 's');
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }, 600);
+    </script>
+</body>
+</html>
